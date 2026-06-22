@@ -54,3 +54,13 @@ print("R2 Score:", score)
 joblib.dump(model, "house_price_model.pkl")
 
 print("Model saved successfully!")
+
+import matplotlib.pyplot as plt
+
+y_pred = model.predict(X_test)
+
+plt.scatter(y_test, y_pred)
+plt.xlabel("Actual Price")
+plt.ylabel("Predicted Price")
+plt.title("Actual vs Predicted House Prices")
+plt.show()
